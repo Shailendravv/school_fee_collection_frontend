@@ -11,6 +11,7 @@ export class ApiError extends Error {
     readonly status: number,
     /** From the X-Request-ID header: what to quote when reporting a fault. */
     readonly requestId?: string,
+    readonly details?: Record<string, unknown>,
   ) {
     super(message);
     this.name = "ApiError";
@@ -22,6 +23,7 @@ interface RequestOptions {
   body?: unknown;
   /** False for calls that do not use the access token, such as signing in. */
   auth?: boolean;
+  headers?: Record<string, string>;
 }
 
 // Held in memory only: never in localStorage. A reload restores it from the refresh cookie.
@@ -43,8 +45,9 @@ export function onSignedOut(listener: () => void): () => void {
   return () => void signedOutListeners.delete(listener);
 }
 
-async function send(path: string, { method = "GET", body }: RequestOptions): Promise<Response> {
-  const headers = new Headers({ "X-Requested-With": "eduledger" });
+async function send(path: string, options: RequestOptions): Promise<Response> {
+  const { method = "GET", body } = options;
+  const headers = new Headers({ ...options.headers, "X-Requested-With": "eduledger" });
   if (body !== undefined) headers.set("Content-Type", "application/json");
   if (accessToken) headers.set("Authorization", `Bearer ${accessToken}`);
   try {
@@ -72,7 +75,8 @@ async function read<T>(response: Response): Promise<Envelope<T>> {
   if (response.ok && payload && "data" in payload) return payload as Envelope<T>;
   const requestId = response.headers.get("x-request-id") ?? undefined;
   if (payload?.error?.code) {
-    throw new ApiError(payload.error.code, payload.error.message, response.status, requestId);
+    const { code, message, details } = payload.error;
+    throw new ApiError(code, message, response.status, requestId, details);
   }
   throw new ApiError(
     "SERVER_UNREACHABLE",

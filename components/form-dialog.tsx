@@ -18,19 +18,24 @@ interface ModalProps {
   title: string;
   description?: string;
   onClose: () => void;
+  /** What the keyboard starts on, instead of the first control. */
+  initialFocus?: React.RefObject<HTMLElement | null>;
   children?: React.ReactNode;
 }
 
 /** A dialog opened from state. Closing it puts the keyboard back where it was. */
-export function Modal({ title, description, onClose, children }: ModalProps) {
+export function Modal({ title, description, onClose, initialFocus, children }: ModalProps) {
   const opener = useRef<HTMLElement | null>(null);
   return (
     <Dialog open onOpenChange={(open) => (open ? undefined : onClose())}>
       <DialogContent
         className="max-h-[calc(100dvh-2rem)] overflow-y-auto"
         {...(description ? {} : { "aria-describedby": undefined })}
-        onOpenAutoFocus={() => {
+        onOpenAutoFocus={(event) => {
           opener.current = document.activeElement as HTMLElement | null;
+          if (!initialFocus) return;
+          event.preventDefault();
+          initialFocus.current?.focus();
         }}
         onCloseAutoFocus={(event) => {
           event.preventDefault();

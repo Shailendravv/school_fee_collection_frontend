@@ -61,6 +61,7 @@ function backend() {
     http.get(api("/students/5/dues"), () => HttpResponse.json({ data: dues })),
   );
   serves("/invoices", []);
+  serves("/students/5/receipts", []);
 }
 
 describe("StudentProfile", () => {
@@ -81,6 +82,29 @@ describe("StudentProfile", () => {
     expect(screen.getByText("Overdue 242 days")).toBeInTheDocument();
     expect(screen.getByText("Due 10-12-2026")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Edit" })).not.toBeInTheDocument();
+  });
+
+  it("lists receipts and offers to take a payment", async () => {
+    signedInAs("cashier");
+    backend();
+    serves("/students/5/receipts", [
+      {
+        receipt_no: "REC-2026-0042",
+        issued_at: "2026-12-08T05:00:00Z",
+        payment_mode: "upi",
+        total: "1200.00",
+      },
+    ]);
+    renderStaff(<StudentProfile id={5} />);
+
+    const link = await screen.findByRole("link", { name: "REC-2026-0042" });
+    expect(link).toHaveAttribute("href", "/receipts/REC-2026-0042");
+    expect(link.closest("tr")).toHaveTextContent("UPI");
+    expect(link.closest("tr")).toHaveTextContent("₹1,200.00");
+    expect(await screen.findByRole("link", { name: "Collect payment" })).toHaveAttribute(
+      "href",
+      "/collect?student=5",
+    );
   });
 
   it("sends only what changed, clearing an emptied detail", async () => {
@@ -121,6 +145,7 @@ describe("StudentProfile", () => {
       http.get(api("/students/5/dues"), () => failure(404, "NOT_FOUND", "Not found.")),
     );
     serves("/invoices", []);
+    serves("/students/5/receipts", []);
     renderStaff(<StudentProfile id={5} />);
 
     expect(await screen.findByText("Not found.")).toBeInTheDocument();

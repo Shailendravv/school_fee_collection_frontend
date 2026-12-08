@@ -12,6 +12,7 @@ import { QueryView } from "@/components/query-view";
 import { RoleGate } from "@/components/staff/role-gate";
 import { StudentDialog } from "@/components/students/student-dialog";
 import { StudentDues } from "@/components/students/student-dues";
+import { StudentReceipts } from "@/components/students/student-receipts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -45,6 +46,7 @@ function Profile({ id, canEdit }: { id: number; canEdit: boolean }) {
           <>
             <Details student={data} canEdit={canEdit} />
             <StudentDues id={id} />
+            <StudentReceipts id={id} />
             <StudentInvoices id={id} />
           </>
         )}

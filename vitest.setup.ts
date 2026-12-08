@@ -12,3 +12,11 @@ afterEach(() => {
   resetClient();
 });
 afterAll(() => server.close());
+
+// jsdom has neither, and the search list (cmdk) uses both.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+Element.prototype.scrollIntoView ??= () => {};

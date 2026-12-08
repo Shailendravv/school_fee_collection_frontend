@@ -1,9 +1,11 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 
 import { QueryView } from "@/components/query-view";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getDues, type Dues } from "@/lib/api/students";
 import { formatDate, formatMoney, formatMonth } from "@/lib/format";
@@ -12,9 +14,16 @@ export function StudentDues({ id }: { id: number }) {
   const dues = useQuery({ queryKey: ["students", id, "dues"], queryFn: () => getDues(id) });
   return (
     <section aria-labelledby="student-dues" className="grid gap-3">
-      <h2 id="student-dues" className="text-lg font-semibold">
-        Dues
-      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="student-dues" className="text-lg font-semibold">
+          Dues
+        </h2>
+        {dues.data?.lines.length ? (
+          <Button asChild>
+            <Link href={`/collect?student=${id}`}>Collect payment</Link>
+          </Button>
+        ) : null}
+      </div>
       <Card>
         <CardContent>
           <QueryView query={dues} label="dues">

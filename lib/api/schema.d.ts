@@ -346,6 +346,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/students/{student_id}/receipts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Receipts */
+        get: operations["list_receipts_api_v1_students__student_id__receipts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/invoices/generate": {
         parameters: {
             query?: never;
@@ -389,6 +406,40 @@ export interface paths {
         };
         /** Get Invoice */
         get: operations["get_invoice_api_v1_invoices__invoice_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Collection */
+        post: operations["post_collection_api_v1_collections_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/receipts/{receipt_no}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Receipt */
+        get: operations["get_receipt_api_v1_receipts__receipt_no__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -444,6 +495,33 @@ export interface components {
             /** Is Current */
             is_current?: true | null;
         };
+        /** ChequeDetails */
+        ChequeDetails: {
+            /** Number */
+            number: string;
+            /** Bank */
+            bank: string;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+        };
+        /** ChequeRead */
+        ChequeRead: {
+            /** Number */
+            number: string;
+            /** Bank */
+            bank: string | null;
+            /** Date */
+            date: string | null;
+            status: components["schemas"]["ChequeStatus"];
+        };
+        /**
+         * ChequeStatus
+         * @enum {string}
+         */
+        ChequeStatus: "pending" | "cleared" | "bounced";
         /** ClassCreate */
         ClassCreate: {
             /** Name */
@@ -466,6 +544,39 @@ export interface components {
             name?: string | null;
             /** Sort */
             sort?: number | null;
+        };
+        /** CollectionCreate */
+        CollectionCreate: {
+            /** Student Id */
+            student_id: number;
+            /**
+             * Payment Mode
+             * @enum {string}
+             */
+            payment_mode: "cash" | "upi" | "cheque" | "dd" | "card";
+            /** Reference */
+            reference?: string | null;
+            cheque?: components["schemas"]["ChequeDetails"] | null;
+            /** Lines */
+            lines: components["schemas"]["CollectionLine"][];
+        };
+        /** CollectionLine */
+        CollectionLine: {
+            /** Invoice Line Id */
+            invoice_line_id: number;
+            /** Amount */
+            amount: number | string;
+        };
+        /** CollectionRead */
+        CollectionRead: {
+            /** Receipt No */
+            receipt_no: string;
+            /** Total */
+            total: string;
+            /** Transaction Ids */
+            transaction_ids: number[];
+            /** Pdf Url */
+            pdf_url?: string | null;
         };
         /** DueLine */
         DueLine: {
@@ -510,6 +621,10 @@ export interface components {
         Envelope_ClassRead_: {
             data: components["schemas"]["ClassRead"];
         };
+        /** Envelope[CollectionRead] */
+        Envelope_CollectionRead_: {
+            data: components["schemas"]["CollectionRead"];
+        };
         /** Envelope[DuesRead] */
         Envelope_DuesRead_: {
             data: components["schemas"]["DuesRead"];
@@ -533,6 +648,10 @@ export interface components {
         /** Envelope[InvoiceDetail] */
         Envelope_InvoiceDetail_: {
             data: components["schemas"]["InvoiceDetail"];
+        };
+        /** Envelope[ReceiptRead] */
+        Envelope_ReceiptRead_: {
+            data: components["schemas"]["ReceiptRead"];
         };
         /** Envelope[StaffWithPassword] */
         Envelope_StaffWithPassword_: {
@@ -787,6 +906,12 @@ export interface components {
             data: components["schemas"]["InvoiceRead"][];
             meta: components["schemas"]["PageMeta"];
         };
+        /** PagedEnvelope[ReceiptSummary] */
+        PagedEnvelope_ReceiptSummary_: {
+            /** Data */
+            data: components["schemas"]["ReceiptSummary"][];
+            meta: components["schemas"]["PageMeta"];
+        };
         /** PagedEnvelope[StaffRead] */
         PagedEnvelope_StaffRead_: {
             /** Data */
@@ -805,6 +930,65 @@ export interface components {
             current_password: string;
             /** New Password */
             new_password: string;
+        };
+        /**
+         * PaymentMode
+         * @enum {string}
+         */
+        PaymentMode: "cash" | "upi" | "cheque" | "dd" | "card" | "online";
+        /** ReceiptLine */
+        ReceiptLine: {
+            /** Description */
+            description: string;
+            /** Period Key */
+            period_key: string;
+            /** Amount */
+            amount: string;
+        };
+        /** ReceiptRead */
+        ReceiptRead: {
+            /** Receipt No */
+            receipt_no: string;
+            /**
+             * Issued At
+             * Format: date-time
+             */
+            issued_at: string;
+            /** School Name */
+            school_name: string | null;
+            /** Student Id */
+            student_id: number;
+            /** Student Name */
+            student_name: string;
+            /** Admission No */
+            admission_no: string;
+            /** Class */
+            class: string;
+            /** Section */
+            section: string | null;
+            payment_mode: components["schemas"]["PaymentMode"];
+            /** Reference */
+            reference: string | null;
+            cheque: components["schemas"]["ChequeRead"] | null;
+            /** Collected By */
+            collected_by: string;
+            /** Lines */
+            lines: components["schemas"]["ReceiptLine"][];
+            /** Total */
+            total: string;
+        };
+        /** ReceiptSummary */
+        ReceiptSummary: {
+            /** Receipt No */
+            receipt_no: string;
+            /**
+             * Issued At
+             * Format: date-time
+             */
+            issued_at: string;
+            payment_mode: components["schemas"]["PaymentMode"];
+            /** Total */
+            total: string;
         };
         /**
          * Role
@@ -1830,6 +2014,40 @@ export interface operations {
             };
         };
     };
+    list_receipts_api_v1_students__student_id__receipts_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path: {
+                student_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedEnvelope_ReceiptSummary_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     generate_api_v1_invoices_generate_post: {
         parameters: {
             query?: never;
@@ -1917,6 +2135,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_InvoiceDetail_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_collection_api_v1_collections_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CollectionCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CollectionRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_receipt_api_v1_receipts__receipt_no__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                receipt_no: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ReceiptRead_"];
                 };
             };
             /** @description Validation Error */

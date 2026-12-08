@@ -1,7 +1,7 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { Pagination } from "@/components/pagination";
 import { QueryView } from "@/components/query-view";
@@ -16,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { listClasses } from "@/lib/api/fees";
 import { searchStudents } from "@/lib/api/students";
 import { STAFF_ROLES } from "@/lib/navigation";
+import { useDebounced } from "@/lib/use-debounced";
 
 const MIN_QUERY = 2;
 
@@ -25,16 +26,6 @@ export function StudentsScreen() {
       {(user) => <StudentsList canEdit={user.role !== "cashier"} />}
     </RoleGate>
   );
-}
-
-/** The value once typing has paused. */
-function useDebounced(value: string, delay: number): string {
-  const [settled, setSettled] = useState(value);
-  useEffect(() => {
-    const timer = setTimeout(() => setSettled(value), delay);
-    return () => clearTimeout(timer);
-  }, [value, delay]);
-  return settled;
 }
 
 function StudentsList({ canEdit }: { canEdit: boolean }) {

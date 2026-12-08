@@ -48,12 +48,19 @@ describe("the menu", () => {
   const labels = (role: "admin" | "cashier" | "accountant") =>
     visibleNavItems(role).map((item) => item.label);
 
-  it("gives every staff role students and invoices", () => {
-    expect(labels("cashier")).toEqual(["Home", "Students", "Invoices"]);
+  it("gives every staff role the counter, students and invoices", () => {
+    expect(labels("cashier")).toEqual(["Collect", "Home", "Students", "Invoices"]);
   });
 
   it("adds fee setup for accountants and admins", () => {
-    expect(labels("accountant")).toEqual(["Home", "Students", "Invoices", "Fee setup"]);
-    expect(labels("admin")).toEqual(["Home", "Students", "Invoices", "Fee setup", "Users"]);
+    expect(labels("accountant")).toEqual(["Collect", "Home", "Students", "Invoices", "Fee setup"]);
+    expect(labels("admin")).toEqual([
+      "Collect",
+      "Home",
+      "Students",
+      "Invoices",
+      "Fee setup",
+      "Users",
+    ]);
   });
 });

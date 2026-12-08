@@ -28,7 +28,7 @@ Use `npm test`, not `npx vitest`: on Windows, a terminal opened as `d:\` instead
 
 ## Browser test
 
-Run it against a **throwaway database**, never your development data: it changes passwords and creates accounts. Each spec file needs its own fresh admin (`npm run test:e2e -- users`, then `-- auth`, then `-- fees`). The `fees` spec also needs a database with no fee setup in it yet.
+Run it against a **throwaway database**, never your development data: it changes passwords and creates accounts. Each spec file needs its own fresh admin (`npm run test:e2e -- users`, then `-- auth`, then `-- fees`). The `fees` spec also needs a database with no fee setup in it yet. `counter-collection` instead needs sample data (`uv run python -m app.seed_sample`) and the `sample.cashier@example.test` password it prints.
 
 1. Start the backend on that database and the app.
 2. Create an account: `uv run python -m app.cli create-admin --email sample.admin@example.test --name "Sample Admin"`.

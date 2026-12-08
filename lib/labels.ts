@@ -22,3 +22,12 @@ export const FREQUENCY_LABELS: Record<Frequency, string> = {
 
 /** The API sends categories as plain text on reads. */
 export const categoryLabel = (value: string): string => CATEGORY_LABELS[value as Category] ?? value;
+
+export const MODE_LABELS: Record<components["schemas"]["PaymentMode"], string> = {
+  cash: "Cash",
+  upi: "UPI",
+  cheque: "Cheque",
+  dd: "DD",
+  card: "Card",
+  online: "Online",
+};

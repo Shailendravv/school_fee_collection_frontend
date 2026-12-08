@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { formatDate, formatMoney, formatMonth, monthsBetween, toMoney } from "./format";
+import {
+  formatDate,
+  formatDateTime,
+  formatMoney,
+  formatMonth,
+  fromPaise,
+  monthsBetween,
+  toMoney,
+  toPaise,
+} from "./format";
 
 describe("formatMoney", () => {
   it("groups in the Indian way with two decimals", () => {
@@ -46,5 +55,24 @@ describe("dates", () => {
     expect(months[0]).toBe("2026-04");
     expect(months[9]).toBe("2027-01");
     expect(months[11]).toBe("2027-03");
+  });
+});
+
+describe("paise", () => {
+  it("adds money exactly, in whole paise", () => {
+    expect(toPaise("1200.50")).toBe(120050);
+    expect(toPaise("0.07")).toBe(7);
+    expect(toPaise("0.10") + toPaise("0.20")).toBe(toPaise("0.30"));
+  });
+
+  it("turns paise back into a money string", () => {
+    expect(fromPaise(120050)).toBe("1200.50");
+    expect(fromPaise(7)).toBe("0.07");
+  });
+});
+
+describe("formatDateTime", () => {
+  it("shows a server time in India", () => {
+    expect(formatDateTime("2026-12-07T20:00:00Z")).toBe("08-12-2026, 01:30 am");
   });
 });

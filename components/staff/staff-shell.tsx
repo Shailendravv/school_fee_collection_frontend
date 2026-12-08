@@ -68,14 +68,14 @@ export function StaffShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex flex-1">
-      <aside className="hidden w-60 shrink-0 border-r bg-muted p-3 lg:block">
+      <aside className="hidden w-60 shrink-0 border-r bg-muted p-3 lg:block print:hidden">
         <p className="px-3 py-2 text-lg font-semibold">EduLedger</p>
         <nav aria-label="Main">
           <NavLinks items={items} />
         </nav>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex min-h-14 items-center gap-3 border-b bg-card px-4 md:px-6">
+        <header className="flex min-h-14 items-center gap-3 border-b bg-card px-4 md:px-6 print:hidden">
           <MobileMenu items={items} />
           <p className="font-semibold max-sm:sr-only lg:hidden">EduLedger</p>
           <div className="ml-auto min-w-0 text-right leading-tight">
@@ -86,7 +86,7 @@ export function StaffShell({ children }: { children: React.ReactNode }) {
             Sign out
           </Button>
         </header>
-        <main className="w-full max-w-360 flex-1 p-4 md:p-6">
+        <main className="w-full max-w-360 flex-1 p-4 md:p-6 print:p-0">
           {signOutFailed ? (
             <div className="mb-4">
               <FormError message="Couldn't sign out: you are still signed in. Try again." />

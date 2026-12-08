@@ -19,6 +19,7 @@ export interface NavItem {
 
 /** Only screens that exist are listed. The backend enforces access; this is for convenience. */
 export const NAV_ITEMS: readonly NavItem[] = [
+  { href: "/collect", label: "Collect", roles: STAFF_ROLES },
   { href: HOME, label: "Home", roles: STAFF_ROLES },
   { href: "/students", label: "Students", roles: STAFF_ROLES },
   { href: "/invoices", label: "Invoices", roles: STAFF_ROLES },

@@ -44,3 +44,32 @@ export function monthsBetween(startsOn: string, endsOn: string): string[] {
     }
   }
 }
+
+/** A two-decimal money string as whole paise, so amounts can be added without rounding. */
+export function toPaise(amount: string): number {
+  const [whole, paise = ""] = amount.split(".");
+  return Number(whole) * 100 + Number(paise.padEnd(2, "0"));
+}
+
+export function fromPaise(paise: number): string {
+  return `${Math.floor(paise / 100)}.${String(paise % 100).padStart(2, "0")}`;
+}
+
+const indianTime = new Intl.DateTimeFormat("en-IN", {
+  timeZone: "Asia/Kolkata",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h12",
+});
+
+/** A server timestamp as "08-12-2026, 10:30 am" in India. */
+export function formatDateTime(isoTime: string): string {
+  const parts = Object.fromEntries(
+    indianTime.formatToParts(new Date(isoTime)).map((part) => [part.type, part.value]),
+  );
+  const half = parts.dayPeriod.toLowerCase();
+  return `${parts.day}-${parts.month}-${parts.year}, ${parts.hour}:${parts.minute} ${half}`;
+}
