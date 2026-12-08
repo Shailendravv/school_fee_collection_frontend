@@ -9,6 +9,8 @@ export class ApiError extends Error {
     readonly code: string,
     message: string,
     readonly status: number,
+    /** From the X-Request-ID header: what to quote when reporting a fault. */
+    readonly requestId?: string,
   ) {
     super(message);
     this.name = "ApiError";
@@ -57,17 +59,26 @@ async function send(path: string, { method = "GET", body }: RequestOptions): Pro
   }
 }
 
-async function read<T>(response: Response): Promise<T> {
-  if (response.status === 204) return undefined as T;
+export type PageMeta = components["schemas"]["PageMeta"];
+
+interface Envelope<T> {
+  data: T;
+  meta?: PageMeta;
+}
+
+async function read<T>(response: Response): Promise<Envelope<T>> {
+  if (response.status === 204) return { data: undefined as T };
   const payload = await response.json().catch(() => null);
-  if (response.ok && payload && "data" in payload) return payload.data as T;
+  if (response.ok && payload && "data" in payload) return payload as Envelope<T>;
+  const requestId = response.headers.get("x-request-id") ?? undefined;
   if (payload?.error?.code) {
-    throw new ApiError(payload.error.code, payload.error.message, response.status);
+    throw new ApiError(payload.error.code, payload.error.message, response.status, requestId);
   }
   throw new ApiError(
     "SERVER_UNREACHABLE",
     "The server did not answer properly. Try again in a minute.",
     response.status,
+    requestId,
   );
 }
 
@@ -83,7 +94,7 @@ function withLock<T>(run: () => Promise<T>): Promise<T> {
 /** Trade the refresh cookie for a new access token. Calls made meanwhile share the result. */
 export function refreshSession(): Promise<TokenData> {
   refreshing ??= withLock(async () => {
-    const data = await read<TokenData>(await send("/auth/refresh", { method: "POST" }));
+    const { data } = await read<TokenData>(await send("/auth/refresh", { method: "POST" }));
     accessToken = data.access_token;
     return data;
   }).finally(() => {
@@ -96,20 +107,38 @@ function isSessionOver(error: unknown): boolean {
   return error instanceof ApiError && (error.status === 401 || error.status === 403);
 }
 
-export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+function endSession(): void {
+  accessToken = null;
+  signedOutListeners.forEach((listener) => listener());
+}
+
+async function call<T>(path: string, options: RequestOptions): Promise<Envelope<T>> {
   const { auth = true } = options;
   let response = await send(path, options);
   if (auth && response.status === 401) {
     try {
       await refreshSession();
     } catch (error) {
-      if (isSessionOver(error)) {
-        accessToken = null;
-        signedOutListeners.forEach((listener) => listener());
-      }
+      if (isSessionOver(error)) endSession();
       throw error;
     }
     response = await send(path, options);
   }
-  return read<T>(response);
+  try {
+    return await read<T>(response);
+  } catch (error) {
+    if (auth && error instanceof ApiError && error.code === "ACCOUNT_INACTIVE") endSession();
+    throw error;
+  }
+}
+
+export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  return (await call<T>(path, options)).data;
+}
+
+/** For lists: the rows plus the page counts. */
+export async function requestPage<T>(path: string): Promise<{ data: T[]; meta: PageMeta }> {
+  const { data, meta } = await call<T[]>(path, {});
+  if (!meta) throw new ApiError("SERVER_UNREACHABLE", "The list was incomplete.", 200);
+  return { data, meta };
 }

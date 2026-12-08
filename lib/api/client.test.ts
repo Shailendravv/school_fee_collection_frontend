@@ -4,7 +4,14 @@ import { describe, expect, it, vi } from "vitest";
 
 import { api, failure, server, tokenBody } from "@/test/server";
 
-import { ApiError, onSignedOut, refreshSession, request, setAccessToken } from "./client";
+import {
+  ApiError,
+  onSignedOut,
+  refreshSession,
+  request,
+  requestPage,
+  setAccessToken,
+} from "./client";
 
 const bearer = (value: Request) => value.headers.get("authorization");
 
@@ -105,6 +112,28 @@ describe("request", () => {
       request("/auth/login", { method: "POST", body: {}, auth: false }),
     ).rejects.toMatchObject({ code: "INVALID_CREDENTIALS" });
     expect(refreshes).toBe(0);
+  });
+});
+
+describe("requestPage", () => {
+  it("keeps the page counts alongside the rows", async () => {
+    const meta = { page: 1, page_size: 20, total: 3 };
+    server.use(http.get(api("/users"), () => HttpResponse.json({ data: [1, 2], meta })));
+
+    await expect(requestPage("/users")).resolves.toEqual({ data: [1, 2], meta });
+  });
+});
+
+describe("a deactivated account", () => {
+  it("ends the session on the next call", async () => {
+    const ended = vi.fn();
+    const stop = onSignedOut(ended);
+    server.use(http.get(api("/me"), () => failure(403, "ACCOUNT_INACTIVE")));
+
+    await expect(request("/me")).rejects.toMatchObject({ code: "ACCOUNT_INACTIVE" });
+    stop();
+
+    expect(ended).toHaveBeenCalledOnce();
   });
 });
 

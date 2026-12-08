@@ -24,9 +24,11 @@ npm test
 npm run build
 ```
 
+Use `npm test`, not `npx vitest`: on Windows, a terminal opened as `d:\` instead of `D:\` makes Vitest fail with "failed to find the runner". `scripts/test.mjs` avoids that.
+
 ## Browser test
 
-Run it against a **throwaway database**, never your development data: it changes the account's password.
+Run it against a **throwaway database**, never your development data: it changes passwords and creates accounts. Each spec file needs its own fresh admin (`npm run test:e2e -- users`, then `-- auth`).
 
 1. Start the backend on that database and the app.
 2. Create an account: `uv run python -m app.cli create-admin --email sample.admin@example.test --name "Sample Admin"`.

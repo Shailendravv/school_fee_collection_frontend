@@ -8,8 +8,10 @@ import { useSession } from "@/components/auth/session-provider";
 import { FormError } from "@/components/form-error";
 import { SessionPending } from "@/components/session-pending";
 import { NavLinks } from "@/components/staff/nav-links";
+import { StaffQueryProvider } from "@/components/staff/staff-query-provider";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Toaster } from "@/components/ui/sonner";
 import { ROLE_LABELS, visibleNavItems, type NavItem } from "@/lib/navigation";
 
 function MobileMenu({ items }: { items: NavItem[] }) {
@@ -90,7 +92,8 @@ export function StaffShell({ children }: { children: React.ReactNode }) {
               <FormError message="Couldn't sign out: you are still signed in. Try again." />
             </div>
           ) : null}
-          {children}
+          <StaffQueryProvider key={user.id}>{children}</StaffQueryProvider>
+          <Toaster />
         </main>
       </div>
     </div>

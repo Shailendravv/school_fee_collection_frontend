@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { safeNext, visibleNavItems, type NavItem } from "./navigation";
+import { NAV_ITEMS, safeNext, visibleNavItems, type NavItem } from "./navigation";
 
 describe("safeNext", () => {
   it("keeps a path inside the app", () => {
@@ -27,6 +27,15 @@ describe("visibleNavItems", () => {
     { href: "/home", label: "Home", roles: ["cashier", "accountant", "admin"] },
     { href: "/settings/users", label: "Users", roles: ["admin"] },
   ];
+
+  it("puts Users in the menu for admins only", () => {
+    const labels = (role: "admin" | "cashier" | "accountant") =>
+      visibleNavItems(role, NAV_ITEMS).map((item) => item.label);
+
+    expect(labels("admin")).toContain("Users");
+    expect(labels("cashier")).not.toContain("Users");
+    expect(labels("accountant")).not.toContain("Users");
+  });
 
   it("hides what a role cannot use", () => {
     expect(visibleNavItems("cashier", items).map((item) => item.label)).toEqual(["Home"]);

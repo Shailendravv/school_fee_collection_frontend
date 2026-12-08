@@ -25,6 +25,8 @@ interface Session {
   signIn: (values: LoginValues) => Promise<void>;
   signOut: () => Promise<void>;
   changePassword: (values: ChangePasswordValues) => Promise<void>;
+  /** After an admin edits their own name or email. */
+  profileChanged: (user: User) => void;
   retry: () => void;
 }
 
@@ -97,9 +99,15 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
+  const profileChanged = useCallback((user: User) => {
+    setState((current) =>
+      current.status === "signed-in" ? { status: "signed-in", user } : current,
+    );
+  }, []);
+
   const session = useMemo(
-    () => ({ state, signIn, signOut, changePassword, retry }),
-    [state, signIn, signOut, changePassword, retry],
+    () => ({ state, signIn, signOut, changePassword, profileChanged, retry }),
+    [state, signIn, signOut, changePassword, profileChanged, retry],
   );
 
   return <SessionContext value={session}>{children}</SessionContext>;

@@ -18,7 +18,10 @@ export interface NavItem {
 }
 
 /** Only screens that exist are listed. The backend enforces access; this is for convenience. */
-export const NAV_ITEMS: readonly NavItem[] = [{ href: HOME, label: "Home", roles: STAFF_ROLES }];
+export const NAV_ITEMS: readonly NavItem[] = [
+  { href: HOME, label: "Home", roles: STAFF_ROLES },
+  { href: "/settings/users", label: "Users", roles: ["admin"] },
+];
 
 export function visibleNavItems(role: Role, items: readonly NavItem[] = NAV_ITEMS): NavItem[] {
   return items.filter((item) => item.roles.includes(role));
