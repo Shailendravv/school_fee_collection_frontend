@@ -150,17 +150,397 @@ export interface paths {
         patch: operations["update_user_api_v1_users__user_id__patch"];
         trace?: never;
     };
+    "/api/v1/academic-years": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Years */
+        get: operations["list_years_api_v1_academic_years_get"];
+        put?: never;
+        /** Create Year */
+        post: operations["create_year_api_v1_academic_years_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/academic-years/{year_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Year */
+        patch: operations["update_year_api_v1_academic_years__year_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/classes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Classes */
+        get: operations["list_classes_api_v1_classes_get"];
+        put?: never;
+        /** Create Class */
+        post: operations["create_class_api_v1_classes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/classes/{class_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Class */
+        patch: operations["update_class_api_v1_classes__class_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/fee-heads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Heads */
+        get: operations["list_heads_api_v1_fee_heads_get"];
+        put?: never;
+        /** Create Head */
+        post: operations["create_head_api_v1_fee_heads_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fee-heads/{head_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Head */
+        patch: operations["update_head_api_v1_fee_heads__head_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/fee-structures": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Structures */
+        get: operations["list_structures_api_v1_fee_structures_get"];
+        put?: never;
+        /** Create Structure */
+        post: operations["create_structure_api_v1_fee_structures_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fee-structures/{structure_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Structure
+         * @description 200 when edited in place; 201 with the new row when it had already been billed.
+         */
+        patch: operations["update_structure_api_v1_fee_structures__structure_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/students": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Students */
+        get: operations["search_students_api_v1_students_get"];
+        put?: never;
+        /** Create Student */
+        post: operations["create_student_api_v1_students_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/students/{student_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Student */
+        get: operations["get_student_api_v1_students__student_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Student */
+        patch: operations["update_student_api_v1_students__student_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/students/{student_id}/dues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Dues */
+        get: operations["get_dues_api_v1_students__student_id__dues_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate */
+        post: operations["generate_api_v1_invoices_generate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Invoices */
+        get: operations["list_invoices_api_v1_invoices_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{invoice_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Invoice */
+        get: operations["get_invoice_api_v1_invoices__invoice_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AcademicYearCreate */
+        AcademicYearCreate: {
+            /** Label */
+            label: string;
+            /**
+             * Starts On
+             * Format: date
+             */
+            starts_on: string;
+            /**
+             * Ends On
+             * Format: date
+             */
+            ends_on: string;
+        };
+        /** AcademicYearRead */
+        AcademicYearRead: {
+            /** Id */
+            id: number;
+            /** Label */
+            label: string;
+            /**
+             * Starts On
+             * Format: date
+             */
+            starts_on: string;
+            /**
+             * Ends On
+             * Format: date
+             */
+            ends_on: string;
+            /** Is Current */
+            is_current: boolean;
+        };
+        /** AcademicYearUpdate */
+        AcademicYearUpdate: {
+            /** Starts On */
+            starts_on?: string | null;
+            /** Ends On */
+            ends_on?: string | null;
+            /** Is Current */
+            is_current?: true | null;
+        };
+        /** ClassCreate */
+        ClassCreate: {
+            /** Name */
+            name: string;
+            /** Sort */
+            sort: number;
+        };
+        /** ClassRead */
+        ClassRead: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Sort */
+            sort: number;
+        };
+        /** ClassUpdate */
+        ClassUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Sort */
+            sort?: number | null;
+        };
+        /** DueLine */
+        DueLine: {
+            /** Invoice Line Id */
+            invoice_line_id: number;
+            /** Invoice Id */
+            invoice_id: number;
+            /** Fee Head */
+            fee_head: string | null;
+            /** Description */
+            description: string;
+            /** Period Key */
+            period_key: string;
+            /**
+             * Due Date
+             * Format: date
+             */
+            due_date: string;
+            /** Amount */
+            amount: string;
+            /** Outstanding */
+            outstanding: string;
+            /** Line Type */
+            line_type: string;
+            /** Overdue Days */
+            overdue_days: number;
+        };
+        /** DuesRead */
+        DuesRead: {
+            /** Student Id */
+            student_id: number;
+            /** Total Outstanding */
+            total_outstanding: string;
+            /** Lines */
+            lines: components["schemas"]["DueLine"][];
+        };
+        /** Envelope[AcademicYearRead] */
+        Envelope_AcademicYearRead_: {
+            data: components["schemas"]["AcademicYearRead"];
+        };
+        /** Envelope[ClassRead] */
+        Envelope_ClassRead_: {
+            data: components["schemas"]["ClassRead"];
+        };
+        /** Envelope[DuesRead] */
+        Envelope_DuesRead_: {
+            data: components["schemas"]["DuesRead"];
+        };
+        /** Envelope[FeeHeadRead] */
+        Envelope_FeeHeadRead_: {
+            data: components["schemas"]["FeeHeadRead"];
+        };
+        /** Envelope[FeeStructureRead] */
+        Envelope_FeeStructureRead_: {
+            data: components["schemas"]["FeeStructureRead"];
+        };
+        /** Envelope[GenerateResult] */
+        Envelope_GenerateResult_: {
+            data: components["schemas"]["GenerateResult"];
+        };
         /** Envelope[HealthRead] */
         Envelope_HealthRead_: {
             data: components["schemas"]["HealthRead"];
         };
+        /** Envelope[InvoiceDetail] */
+        Envelope_InvoiceDetail_: {
+            data: components["schemas"]["InvoiceDetail"];
+        };
         /** Envelope[StaffWithPassword] */
         Envelope_StaffWithPassword_: {
             data: components["schemas"]["StaffWithPassword"];
+        };
+        /** Envelope[StudentRead] */
+        Envelope_StudentRead_: {
+            data: components["schemas"]["StudentRead"];
         };
         /** Envelope[TokenRead] */
         Envelope_TokenRead_: {
@@ -169,6 +549,90 @@ export interface components {
         /** Envelope[UserRead] */
         Envelope_UserRead_: {
             data: components["schemas"]["UserRead"];
+        };
+        /** FeeHeadCreate */
+        FeeHeadCreate: {
+            /** Name */
+            name: string;
+            frequency: components["schemas"]["Frequency"];
+        };
+        /** FeeHeadRead */
+        FeeHeadRead: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            frequency: components["schemas"]["Frequency"];
+            /** Is Active */
+            is_active: boolean;
+        };
+        /** FeeHeadUpdate */
+        FeeHeadUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Is Active */
+            is_active?: boolean | null;
+        };
+        /** FeeStructureCreate */
+        FeeStructureCreate: {
+            /** Academic Year Id */
+            academic_year_id: number;
+            /** Class Id */
+            class_id: number;
+            /**
+             * Category
+             * @default general
+             * @enum {string}
+             */
+            category: "general" | "scholarship" | "sibling" | "staff_ward";
+            /** Fee Head Id */
+            fee_head_id: number;
+            /** Amount */
+            amount: number | string;
+            /** Due Day */
+            due_day: number;
+        };
+        /** FeeStructureRead */
+        FeeStructureRead: {
+            /** Id */
+            id: number;
+            /** Academic Year Id */
+            academic_year_id: number;
+            /** Class Id */
+            class_id: number;
+            /** Category */
+            category: string;
+            /** Fee Head Id */
+            fee_head_id: number;
+            /** Amount */
+            amount: string;
+            /** Due Day */
+            due_day: number;
+            /** Version */
+            version: number;
+        };
+        /** FeeStructureUpdate */
+        FeeStructureUpdate: {
+            /** Amount */
+            amount?: number | string | null;
+            /** Due Day */
+            due_day?: number | null;
+        };
+        /**
+         * Frequency
+         * @enum {string}
+         */
+        Frequency: "monthly" | "quarterly" | "term" | "annual" | "one_time";
+        /** GenerateResult */
+        GenerateResult: {
+            /** Created */
+            created: number;
+            /** Skipped Existing */
+            skipped_existing: number;
+            /** Skipped No Structure */
+            skipped_no_structure: number;
+            /** Skipped Nothing Due */
+            skipped_nothing_due: number;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -190,6 +654,93 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** InvoiceDetail */
+        InvoiceDetail: {
+            /** Id */
+            id: number;
+            /** Student Id */
+            student_id: number;
+            /** Student Name */
+            student_name: string;
+            /** Admission No */
+            admission_no: string;
+            /** Academic Year Id */
+            academic_year_id: number;
+            /** Period Key */
+            period_key: string;
+            /**
+             * Due Date
+             * Format: date
+             */
+            due_date: string;
+            /** Subtotal */
+            subtotal: string;
+            /** Discount Amount */
+            discount_amount: string;
+            /** Late Fee */
+            late_fee: string;
+            /** Total Amount */
+            total_amount: string;
+            status: components["schemas"]["InvoiceStatus"];
+            /** Lines */
+            lines: components["schemas"]["InvoiceLineRead"][];
+        };
+        /** InvoiceGenerate */
+        InvoiceGenerate: {
+            /** Academic Year Id */
+            academic_year_id: number;
+            /** Period Key */
+            period_key: string;
+            /** Class Id */
+            class_id?: number | null;
+        };
+        /** InvoiceLineRead */
+        InvoiceLineRead: {
+            /** Id */
+            id: number;
+            /** Fee Head Id */
+            fee_head_id: number | null;
+            /** Description */
+            description: string;
+            /** Amount */
+            amount: string;
+            /** Line Type */
+            line_type: string;
+        };
+        /** InvoiceRead */
+        InvoiceRead: {
+            /** Id */
+            id: number;
+            /** Student Id */
+            student_id: number;
+            /** Student Name */
+            student_name: string;
+            /** Admission No */
+            admission_no: string;
+            /** Academic Year Id */
+            academic_year_id: number;
+            /** Period Key */
+            period_key: string;
+            /**
+             * Due Date
+             * Format: date
+             */
+            due_date: string;
+            /** Subtotal */
+            subtotal: string;
+            /** Discount Amount */
+            discount_amount: string;
+            /** Late Fee */
+            late_fee: string;
+            /** Total Amount */
+            total_amount: string;
+            status: components["schemas"]["InvoiceStatus"];
+        };
+        /**
+         * InvoiceStatus
+         * @enum {string}
+         */
+        InvoiceStatus: "open" | "partial" | "paid" | "cancelled";
         /** LoginRequest */
         LoginRequest: {
             /** Email */
@@ -206,10 +757,46 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** PagedEnvelope[AcademicYearRead] */
+        PagedEnvelope_AcademicYearRead_: {
+            /** Data */
+            data: components["schemas"]["AcademicYearRead"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        /** PagedEnvelope[ClassRead] */
+        PagedEnvelope_ClassRead_: {
+            /** Data */
+            data: components["schemas"]["ClassRead"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        /** PagedEnvelope[FeeHeadRead] */
+        PagedEnvelope_FeeHeadRead_: {
+            /** Data */
+            data: components["schemas"]["FeeHeadRead"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        /** PagedEnvelope[FeeStructureRead] */
+        PagedEnvelope_FeeStructureRead_: {
+            /** Data */
+            data: components["schemas"]["FeeStructureRead"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        /** PagedEnvelope[InvoiceRead] */
+        PagedEnvelope_InvoiceRead_: {
+            /** Data */
+            data: components["schemas"]["InvoiceRead"][];
+            meta: components["schemas"]["PageMeta"];
+        };
         /** PagedEnvelope[StaffRead] */
         PagedEnvelope_StaffRead_: {
             /** Data */
             data: components["schemas"]["StaffRead"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        /** PagedEnvelope[StudentListItem] */
+        PagedEnvelope_StudentListItem_: {
+            /** Data */
+            data: components["schemas"]["StudentListItem"][];
             meta: components["schemas"]["PageMeta"];
         };
         /** PasswordChange */
@@ -246,6 +833,89 @@ export interface components {
              * @description Shown once; hand it to the staff member.
              */
             temporary_password?: string | null;
+        };
+        /** StudentCreate */
+        StudentCreate: {
+            /** Admission No */
+            admission_no: string;
+            /** Name */
+            name: string;
+            /** Class Id */
+            class_id: number;
+            /** Section */
+            section?: string | null;
+            /** Parent Name */
+            parent_name?: string | null;
+            /** Parent Phone */
+            parent_phone?: string | null;
+            /**
+             * Category
+             * @default general
+             * @enum {string}
+             */
+            category: "general" | "scholarship" | "sibling" | "staff_ward";
+        };
+        /** StudentListItem */
+        StudentListItem: {
+            /** Id */
+            id: number;
+            /** Admission No */
+            admission_no: string;
+            /** Name */
+            name: string;
+            /** Class */
+            class: string;
+            /** Section */
+            section: string | null;
+            /** Category */
+            category: string;
+            /** Status */
+            status: string;
+            /** Parent Phone Masked */
+            parent_phone_masked: string | null;
+        };
+        /** StudentRead */
+        StudentRead: {
+            /** Id */
+            id: number;
+            /** Admission No */
+            admission_no: string;
+            /** Name */
+            name: string;
+            /** Class Id */
+            class_id: number;
+            /** Class */
+            class: string;
+            /** Section */
+            section: string | null;
+            /** Parent Name */
+            parent_name: string | null;
+            /** Parent Phone */
+            parent_phone: string | null;
+            /** Category */
+            category: string;
+            /** Status */
+            status: string;
+        };
+        /**
+         * StudentUpdate
+         * @description Only the fields sent are changed; sending null clears an optional one.
+         */
+        StudentUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Class Id */
+            class_id?: number | null;
+            /** Section */
+            section?: string | null;
+            /** Parent Name */
+            parent_name?: string | null;
+            /** Parent Phone */
+            parent_phone?: string | null;
+            /** Category */
+            category?: ("general" | "scholarship" | "sibling" | "staff_ward") | null;
+            /** Status */
+            status?: ("active" | "inactive") | null;
         };
         /** TokenRead */
         TokenRead: {
@@ -578,6 +1248,675 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_StaffWithPassword_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_years_api_v1_academic_years_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedEnvelope_AcademicYearRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_year_api_v1_academic_years_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcademicYearCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AcademicYearRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_year_api_v1_academic_years__year_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                year_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcademicYearUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AcademicYearRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_classes_api_v1_classes_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedEnvelope_ClassRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_class_api_v1_classes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ClassRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_class_api_v1_classes__class_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                class_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ClassRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_heads_api_v1_fee_heads_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedEnvelope_FeeHeadRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_head_api_v1_fee_heads_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeeHeadCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FeeHeadRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_head_api_v1_fee_heads__head_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                head_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeeHeadUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FeeHeadRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_structures_api_v1_fee_structures_get: {
+        parameters: {
+            query?: {
+                academic_year_id?: number | null;
+                class_id?: number | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedEnvelope_FeeStructureRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_structure_api_v1_fee_structures_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeeStructureCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FeeStructureRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_structure_api_v1_fee_structures__structure_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                structure_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeeStructureUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FeeStructureRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_students_api_v1_students_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                class_id?: number | null;
+                section?: string | null;
+                status?: ("active" | "inactive") | null;
+                sort?: string | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedEnvelope_StudentListItem_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_student_api_v1_students_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudentCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_StudentRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_student_api_v1_students__student_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_StudentRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_student_api_v1_students__student_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudentUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_StudentRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_dues_api_v1_students__student_id__dues_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_DuesRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    generate_api_v1_invoices_generate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvoiceGenerate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_GenerateResult_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_invoices_api_v1_invoices_get: {
+        parameters: {
+            query?: {
+                student_id?: number | null;
+                status?: components["schemas"]["InvoiceStatus"] | null;
+                period_key?: string | null;
+                class_id?: number | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedEnvelope_InvoiceRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_invoice_api_v1_invoices__invoice_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoice_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_InvoiceDetail_"];
                 };
             };
             /** @description Validation Error */

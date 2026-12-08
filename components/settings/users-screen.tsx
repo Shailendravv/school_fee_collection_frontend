@@ -5,12 +5,13 @@ import { useRef, useState } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
 import { LoadError } from "@/components/load-error";
+import { Pagination } from "@/components/pagination";
 import { UserDialog, type DialogState } from "@/components/settings/user-dialog";
 import { UsersTable, type RowAction } from "@/components/settings/users-table";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { listUsers, PAGE_SIZE, type StaffUser } from "@/lib/api/users";
+import { listUsers, type StaffUser } from "@/lib/api/users";
 
 export function UsersScreen() {
   const { state } = useSession();
@@ -67,10 +68,7 @@ function UsersList({ currentUserId }: { currentUserId: number }) {
           )}
         </CardContent>
       </Card>
-      {/* Counts follow the rows on screen, which lag the requested page while it loads. */}
-      {users.data && users.data.meta.total > 0 ? (
-        <Pagination page={users.data.meta.page} total={users.data.meta.total} onChange={setPage} />
-      ) : null}
+      <Pagination meta={users.data?.meta} onChange={setPage} />
       <UserDialog
         state={dialog}
         currentUserId={currentUserId}
@@ -78,29 +76,5 @@ function UsersList({ currentUserId }: { currentUserId: number }) {
         onChange={setDialog}
       />
     </>
-  );
-}
-
-interface PaginationProps {
-  page: number;
-  total: number;
-  onChange: (page: number) => void;
-}
-
-function Pagination({ page, total, onChange }: PaginationProps) {
-  const first = (page - 1) * PAGE_SIZE + 1;
-  const last = Math.min(page * PAGE_SIZE, total);
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <p className="text-sm text-muted-foreground">{`Showing ${first}–${last} of ${total}`}</p>
-      <div className="flex gap-2">
-        <Button variant="outline" disabled={page === 1} onClick={() => onChange(page - 1)}>
-          Previous
-        </Button>
-        <Button variant="outline" disabled={last >= total} onClick={() => onChange(page + 1)}>
-          Next
-        </Button>
-      </div>
-    </div>
   );
 }
